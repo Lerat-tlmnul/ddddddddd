@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Stella 💙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #a8d8ff 0%, #87ceeb 50%, #b6e0ff 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            margin-bottom: 30px;
+            animation: fadeIn 2s;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #2980b9;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+        
+        .heart {
+            color: #3498db;
+            font-size: 1.5rem;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        .message-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: left;
+            border: 1px solid #d6eaf8;
+        }
+        
+        .message-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .message-title {
+            font-size: 1.3rem;
+            color: #2980b9;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .message-text {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .love-list {
+            text-align: left;
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        .love-list li {
+            margin: 8px 0;
+        }
+        
+        .special-message {
+            background: linear-gradient(45deg, #a8d8ff, #d6eaf8);
+            border: 2px dashed #2980b9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #34495e;
+        }
+        
+        .signature {
+            font-family: cursive;
+            font-size: 1.2rem;
+            color: #2980b9;
+            margin-top: 10px;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(52, 152, 219, 0.3);
+            font-size: 20px;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            margin: 10px 5px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(41, 128, 185, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(41, 128, 185, 0.4);
+        }
+        
+        .love-meter {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #d6eaf8;
+        }
+        
+        .meter-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #2980b9;
+        }
+        
+        .meter-bar {
+            height: 20px;
+            background: #ebf5fb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            width: 100%;
+            border-radius: 10px;
+            animation: fillMeter 2s ease-in-out;
+        }
+        
+        @keyframes fillMeter {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+        
+        .blue-heart {
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Pour Stella <span class="heart">💙</span></h1>
+            <p class="subtitle">La fille la plus incroyable de 3ème</p>
+            <p class="subtitle">(et de toute ma vie)</p>
+        </header>
+        
+        <div class="love-meter">
+            <div class="meter-text">Mon amour pour toi :</div>
+            <div class="meter-bar">
+                <div class="meter-fill"></div>
+            </div>
+            <div class="meter-text">Infini <span class="blue-heart">💙</span></div>
+        </div>
+        
+        <div class="message-box">
+            <h2 class="message-title">Mon cœur bat pour toi</h2>
+            <p class="message-text">
+                Chaque fois que je te vois, mon cœur s'emballe. Ton sourire illumine ma journée et ta présence rend tout plus beau. Même quand tu es "conne" à ta manière, ça me fait fondre tellement tu es mignonne.
+            </p>
+        </div>
+        
+        <div class="message-box">
+            <h2 class="message-title">Ce que j'adore chez toi</h2>
+            <ul class="love-list">
+                <li>Ton sourire qui fait battre mon cœur plus vite</li>
+                <li>Ta façon d'être "conne" à ta manière, c'est trop mignon</li>
+                <li>Ton rire qui résonne dans ma tête toute la journée</li>
+                <li>Ton intelligence et ta gentillesse</li>
+                <li>La manière dont tu me regardes</li>
+                <li>Tes yeux qui brillent quand tu es heureuse</li>
+                <li>Ta passion pour ce que tu aimes</li>
+            </ul>
+        </div>
+        
+        <div class="message-box">
+            <h2 class="message-title">Tu es unique</h2>
+            <p class="message-text">
+                Dans toute la galaxie, il n'y a personne d'autre comme toi. Tu es spéciale, incroyable et parfaite à mes yeux. Même quand tu fais des bêtises ou que tu es "conne" à ta façon, c'est ce qui te rend encore plus adorable.
+            </p>
+        </div>
+        
+        <div class="special-message">
+            <p>"Même si je suis en 5ème et toi en 3ème, chaque jour passé loin de toi me semble une éternité. J'attends avec impatience chaque moment où nous pouvons être ensemble, rire de tout et de rien, et profiter de notre amour."</p>
+        </div>
+        
+        <div class="message-box">
+            <h2 class="message-title">J'aime quand tu es "conne"</h2>
+            <p class="message-text">
+                Je dois l'avouer, j'adore quand tu es "conne" à ta manière. Ces moments où tu dis des bêtises, où tu rigoles pour un rien, où tu fais des choses un peu folles... C'est ce qui te rend unique et tellement attachante. Ne change jamais cette partie de toi.
+            </p>
+        </div>
+        
+        <div class="message-box">
+            <h2 class="message-title">Mes promesses</h2>
+            <ul class="love-list">
+                <li>Je serai toujours là pour toi, dans les bons et mauvais moments</li>
+                <li>Je t'écouterai quand tu as besoin de parler, même de choses sans importance</li>
+                <li>Je te soutiendrai dans tous tes projets</li>
+                <li>Je ferai tout pour te rendre heureuse</li>
+                <li>Je t'aimerai chaque jour un peu plus</li>
+                <li>J'apprécierai même tes moments "cons" parce qu'ils font partie de toi</li>
+            </ul>
+        </div>
+        
+        <div class="message-box">
+            <h2 class="message-title">Pour toujours</h2>
+            <p class="message-text">
+                Même si nous sommes encore jeunes, je sais que ce que je ressens pour toi est réel. J'espère que nous pourrons continuer à créer de beaux souvenirs ensemble, à rire comme des fous, et à nous aimer encore plus chaque jour.
+            </p>
+        </div>
+        
+        <button class="btn" onclick="showSurprise()">Clique pour une surprise</button>
+        <button class="btn" onclick="showLove()">Pourquoi je t'aime</button>
+        
+        <footer>
+            <p>Avec tout mon amour,</p>
+            <p class="signature">Liam <span class="blue-heart">💙</span></p>
+            <p style="margin-top: 15px; font-size: 0.8rem;">(P.S. J'espère que ce site bleu te plaît, ma belle!)</p>
+        </footer>
+    </div>
+
+    <script>
+        // Création des cœurs flottants bleus
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartCount = 20;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '💙';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        
+        // Fonction pour la surprise
+        function showSurprise() {
+            alert("Je t'aime plus que tout au monde, Stella ! Tu es la fille la plus incroyable que j'ai jamais rencontrée. 💙");
+        }
+        
+        // Fonction pour afficher pourquoi je l'aime
+        function showLove() {
+            const reasons = [
+                "Parce que ton sourire rend mes journées meilleures",
+                "Parce que tu es drôle même sans le vouloir",
+                "Parce que tu es unique et spéciale",
+                "Parce que tu me comprends comme personne",
+                "Parce que tu es belle à l'intérieur comme à l'extérieur",
+                "Parce que tu es 'conne' à ta manière et que j'adore ça",
+                "Parce que tu me rends heureux chaque jour",
+                "Parce que tu es la première chose à laquelle je pense le matin"
+            ];
+            
+            const randomReason = reasons[Math.floor(Math.random() * reasons.length)];
+            alert(randomReason + " 💙");
+        }
+        
+        // Animation au chargement de la page
+        window.onload = function() {
+            createHearts();
+            
+            // Faire apparaître les messages un par un
+            const messages = document.querySelectorAll('.message-box, .special-message, .love-meter');
+            messages.forEach((message, index) => {
+                message.style.opacity = '0';
+                message.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    message.style.transition = 'opacity 0.8s, transform 0.8s';
+                    message.style.opacity = '1';
+                    message.style.transform = 'translateY(0)';
+                }, 500 + (index * 300));
+            });
+        };
+    </script>
+</body>
+</html>
